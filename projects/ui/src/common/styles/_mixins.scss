@@ -1,0 +1,52 @@
+@use './variables' as *;
+@use './colors' as *;
+
+@mixin focus-ring($color: $primary-color) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}
+
+@mixin transition($properties: all, $duration: $transition-normal) {
+  transition: $properties $duration ease-in-out;
+}
+
+@mixin disabled($color: null) {
+  @if $color {
+    background: $color;
+  }
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: $border-radius-md;
+  font-weight: 500;
+  cursor: pointer;
+  @include transition();
+
+  &:focus-visible {
+    @include focus-ring();
+  }
+
+  &:disabled {
+    @include disabled();
+  }
+}
+
+@mixin size($size: 'md') {
+  @if $size == 'sm' {
+    padding: $spacing-sm $spacing-md;
+    font-size: $size-sm;
+  } @else if $size == 'lg' {
+    padding: $spacing-md $spacing-lg;
+    font-size: $size-lg;
+  } @else {
+    padding: $spacing-sm $spacing-lg;
+    font-size: $size-md;
+  }
+}

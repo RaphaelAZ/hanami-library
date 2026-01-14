@@ -1,10 +1,14 @@
 {
-  "name": "ui-library",
+  "name": "hanami-library",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "concurrently -n \"LIB,DOCS\" -c \"blue,green\" \"npm run build:lib:watch\" \"npm run start:docs\"",
+    "start:docs": "ng serve docs",
     "build": "ng build",
+    "build:lib": "ng build ui",
+    "build:lib:watch": "ng build ui --watch --configuration development",
+    "build:docs": "ng build docs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -28,19 +32,25 @@
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
     "@angular/router": "^20.3.0",
+    "@fontsource/nunito-sans": "^5.2.7",
+    "hanami-ui": "file:./dist/ui",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zone.js": "^0.15.0"
   },
   "devDependencies": {
+    "@angular-devkit/build-angular": "^20.3.0",
     "@angular/cli": "^20.3.7",
     "@angular/compiler-cli": "^20.3.0",
     "@types/jasmine": "~5.1.0",
+    "concurrently": "^9.2.1",
     "jasmine-core": "~5.9.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "ng-packagr": "^20.0.0",
     "typescript": "~5.9.2"
   }
 }

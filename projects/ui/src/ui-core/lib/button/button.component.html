@@ -1,0 +1,15 @@
+<button
+  class="ui-button"
+  [ngClass]="[size(), variant()]"
+  [disabled]="disabled()"
+  [attr.type]="type()"
+  (click)="onClick()"
+>
+  @if (!loading()) {
+    <span>
+      <ng-content></ng-content>
+    </span>
+  } @else {
+    <span class="spinner" [ngClass]="variant()"></span>
+  }
+</button>

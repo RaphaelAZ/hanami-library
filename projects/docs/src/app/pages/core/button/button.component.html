@@ -1,0 +1,92 @@
+<div class="page-content">
+  <h1>Button</h1>
+  <p class="description">Composant bouton avec différentes variantes, tailles et états.</p>
+
+  <section class="component-section">
+    <h2>Variantes</h2>
+    <div class="demo-section">
+      <div class="demo-row">
+        <ui-button variant="primary" (clicked)="onButtonClick()">
+          Primary
+        </ui-button>
+
+        <ui-button variant="secondary" (clicked)="onButtonClick()">
+          Secondary
+        </ui-button>
+
+        <ui-button variant="success" (clicked)="onButtonClick()">
+          Success
+        </ui-button>
+
+        <ui-button variant="danger" (clicked)="onButtonClick()">
+          Danger
+        </ui-button>
+
+        <ui-button variant="warning" (clicked)="onButtonClick()">
+          Warning
+        </ui-button>
+
+        <ui-button variant="info" (clicked)="onButtonClick()">
+          Info
+        </ui-button>
+
+        <ui-button variant="ghost" (clicked)="onButtonClick()">
+          Ghost
+        </ui-button>
+      </div>
+    </div>
+  </section>
+
+  <section class="component-section">
+    <h2>Tailles</h2>
+    <div class="demo-section">
+      <div class="demo-row">
+        <ui-button variant="primary" size="sm" (clicked)="onButtonClick()">
+          Small
+        </ui-button>
+
+        <ui-button variant="primary" size="md" (clicked)="onButtonClick()">
+          Medium
+        </ui-button>
+
+        <ui-button variant="primary" size="lg" (clicked)="onButtonClick()">
+          Large
+        </ui-button>
+      </div>
+    </div>
+  </section>
+
+  <section class="component-section">
+    <h2>États</h2>
+    <div class="demo-section">
+      <div class="demo-row">
+        <ui-button variant="primary" (clicked)="onButtonClick()">
+          Actif
+        </ui-button>
+
+        <ui-button variant="primary" [disabled]="true">
+          Désactivé
+        </ui-button>
+
+        <ui-button variant="primary" [loading]="true">
+          Chargement
+        </ui-button>
+      </div>
+    </div>
+  </section>
+
+  <section class="component-section">
+    <h2>Usage</h2>
+    <div class="code-example">
+      <pre><code>&lt;ui-button
+  variant="primary"
+  size="md"
+  [disabled]="false"
+  [loading]="false"
+  (clicked)="handleClick()"&gt;
+  Cliquez-moi
+&lt;/ui-button&gt;</code></pre>
+    </div>
+  </section>
+</div>
+

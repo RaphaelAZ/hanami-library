@@ -1,0 +1,67 @@
+.page-content {
+  padding: 2rem;
+  max-width: 1000px;
+
+  h1 {
+    margin: 0 0 0.5rem 0;
+    color: #333;
+    font-size: 2rem;
+  }
+
+  .description {
+    color: #6c757d;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+.component-section {
+  h2 {
+    color: #444;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .demo-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f9f9f9;
+    border-radius: 8px;
+
+    h3 {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 1.125rem;
+    }
+
+    .demo-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  }
+
+  .code-example {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: #2d2d2d;
+    border-radius: 8px;
+    overflow-x: auto;
+
+    pre {
+      margin: 0;
+      color: #f8f8f2;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      line-height: 1.5;
+
+      code {
+        color: #f8f8f2;
+      }
+    }
+  }
+}
+

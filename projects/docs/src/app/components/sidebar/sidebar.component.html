@@ -1,0 +1,52 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <img src="../../../assets/img/hanami_logo.png" alt="Hanami Logo" class="logo">
+    <h2>Documentation</h2>
+  </div>
+
+  <div class="sidebar-content">
+    @for (category of categories; track category.name) {
+      <div class="nav-category">
+        <button
+          class="category-header"
+          (click)="toggleCategory(category)"
+          [attr.aria-expanded]="category.expanded">
+          <span class="category-name">{{ category.name }}</span>
+          <span class="category-icon" [class.expanded]="category.expanded">
+            ▼
+          </span>
+        </button>
+
+        @if (category.expanded) {
+          <ul class="nav-items">
+            @for (item of category.items; track item.route) {
+              <li class="nav-item">
+                <a
+                  [routerLink]="item.route"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: item.children && item.children.length > 0 ? false : true }">
+                  {{ item.label }}
+                </a>
+                @if (item.children && item.children.length > 0) {
+                  <ul class="nav-subitems">
+                    @for (child of item.children; track child.route) {
+                      <li>
+                        <a
+                          [routerLink]="child.route"
+                          routerLinkActive="active"
+                          [routerLinkActiveOptions]="{ exact: true }">
+                          {{ child.label }}
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+</nav>
+
